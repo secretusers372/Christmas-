@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Christmas Wonderland 🎄</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Trebuchet MS', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #071b32, #123d55);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #a83218;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 5px 15px #0005;
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+nav button.active,
+nav button:hover {
+    background: #74200e;
+}
+
+/* SECTIONS */
+
+section {
+    display: none;
+    min-height: 85vh;
+    padding: 50px 20px;
+    text-align: center;
+    animation: fade .5s;
+}
+
+section.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HOME */
+
+.hero {
+    padding-top: 70px;
+}
+
+.hero h1 {
+    color: #ffdf80;
+    font-size: clamp(40px, 8vw, 75px);
+    text-shadow: 0 0 20px #ffc107;
+}
+
+.hero p {
+    margin: 20px;
+    font-size: 18px;
+}
+
+.tree {
+    font-size: 100px;
+    animation: float 3s infinite;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* CARDS */
+
+.card {
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 30px;
+    background: #ffffff18;
+    border: 1px solid #ffffff35;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px #0003;
+}
+
+h2 {
+    color: #ffdf80;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+h3 {
+    margin-bottom: 12px;
+}
+
+/* BUTTONS */
+
+.action {
+    background: #c62828;
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 8px;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.action:hover {
+    background: #ffdf80;
+    color: #222;
+    transform: scale(1.05);
+}
+
+/* INPUTS */
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* CLOCK */
+
+#clock {
+    font-size: clamp(40px, 10vw, 75px);
+    color: #ffdf80;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 25px 0;
+}
+
+#countdown {
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+/* MESSAGES */
+
+.message {
+    background: #ffffff18;
+    border-left: 4px solid #ffdf80;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 15px auto;
+    max-width: 600px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.message p {
+    margin-top: 10px;
+}
+
+/* VOICE */
+
+audio {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 22px;
+    background: linear-gradient(135deg, #a83218, #741b12);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 5px 20px #0005;
+    border: 1px solid #ffdf8060;
+}
+
+.music-icon {
+    font-size: 40px;
+}
+
+.music-info {
+    text-align: left;
+    min-width: 120px;
+}
+
+.music-info h3 {
+    color: #ffdf80;
+}
+
+.music-info p {
+    font-size: 12px;
+}
+
+.music-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.music-controls button {
+    background: #74200e;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.music-controls button:hover {
+    background: #ffdf80;
+    color: #222;
+}
+
+#volume {
+    width: 90px;
+    accent-color: #ffdf80;
+}
+
+.music-player audio {
+    display: none;
+}
+
+.music-player .track-progress {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#progress {
+    flex: 1;
+    accent-color: #ffdf80;
+    cursor: pointer;
+}
+
+.track-progress span {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* SNOW */
+
+#snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.snow {
+    position: absolute;
+    top: -30px;
+    animation: snowFall linear forwards;
+}
+
+@keyframes snowFall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* FIREWORKS */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+    display: none;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #0005;
+    line-height: 2;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    nav {
+        gap: 5px;
+    }
+
+    nav button {
+        font-size: 13px;
+        padding: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="snow-container"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<button class="active" onclick="showPage('home',this)">
+🏠 Home
+</button>
+
+<button onclick="showPage('clockPage',this)">
+🕒 Clock
+</button>
+
+<button onclick="showPage('voicePage',this)">
+🎙️ Voice
+</button>
+
+<button onclick="showPage('messagePage',this)">
+💌 Messages
+</button>
+
+</nav>
+
+
+<!-- HOME -->
+
+<section id="home" class="active">
+
+<div class="hero">
+
+<div class="tree">🎄</div>
+
+<h1>Merry Christmas!</h1>
+
+<p>Welcome to Christmas Wonderland.</p>
+
+<p>
+A season of love, joy, peace and beautiful memories. ❄️
+</p>
+
+<br>
+
+<button class="action"
+onclick="showPageById('clockPage')">
+🕒 Christmas Countdown
+</button>
+
+<button class="action"
+onclick="showPageById('messagePage')">
+💌 Send a Message
+</button>
+
+<div style="font-size:65px;margin-top:35px;">
+☃️ 🎁 ⛄
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CLOCK -->
+
+<section id="clockPage">
+
+<h2>🕒 Christmas Countdown</h2>
+
+<div class="card">
+
+<h3>Current Time</h3>
+
+<div id="clock">00:00:00</div>
+
+<p id="date"></p>
+
+<hr style="margin:25px 0;opacity:.3;">
+
+<h3 style="color:#ffdf80;">
+🎄 Time Until Christmas
+</h3>
+
+<div id="countdown">
+Loading...
+</div>
+
+</div>
+
+<div class="card" id="christmasGreeting">
+
+<h2>🎅 Waiting for Christmas!</h2>
+
+<p>Something magical is coming...</p>
+
+</div>
+
+</section>
+
+
+<!-- VOICE MESSAGE -->
+
+<section id="voicePage">
+
+<h2>🎙️ Christmas Voice Message</h2>
+
+<div class="card">
+
+<div style="font-size:60px;">🎤</div>
+
+<h3>Record Your Own Voice</h3>
+
+<p>Record your own Christmas greeting!</p>
+
+<br>
+
+<button class="action" onclick="startRecording()">
+🔴 Start Recording
+</button>
+
+<button class="action" onclick="stopRecording()">
+⏹ Stop Recording
+</button>
+
+<audio id="audioPlayback" controls></audio>
+
+<p id="recordStatus" style="margin-top:15px;">
+Ready to record!
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🔊 Text to Speech</h3>
+
+<textarea id="speechText"
+placeholder="Write your Christmas greeting..."></textarea>
+
+<button class="action" onclick="speakMessage()">
+Speak Message
+</button>
+
+</div>
+
+</section>
+
+
+<!-- MESSAGES -->
+
+<section id="messagePage">
+
+<h2>💌 Christmas Message Wall</h2>
+
+<div class="card">
+
+<h3>Write Your Christmas Message</h3>
+
+<input id="sender" placeholder="Your name">
+
+<input id="receiver" placeholder="To someone special">
+
+<textarea id="messageText"
+placeholder="Write your Christmas greeting here..."></textarea>
+
+<button class="action" onclick="sendMessage()">
+🎁 Send Message
+</button>
+
+</div>
+
+<h2>❤️ Christmas Greetings</h2>
+
+<div id="messageList"></div>
+
+</section>
+
+
+<!-- CHRISTMAS MUSIC PLAYER -->
+
+<div class="music-player">
+
+<div class="music-icon">🎄</div>
+
+<div class="music-info">
+<h3 id="songTitle">Christmas Music</h3>
+<p id="songNumber">Christmas Playlist</p>
+</div>
+
+<audio id="music" preload="metadata"></audio>
+
+<div class="music-controls">
+
+<button onclick="previousSong()">⏮️</button>
+
+<button onclick="toggleMusic()" id="playBtn">▶️</button>
+
+<button onclick="nextSong()">⏭️</button>
+
+</div>
+
+<input
+type="range"
+id="volume"
+min="0"
+max="1"
+step="0.1"
+value="0.5"
+aria-label="Music volume"
+>
+
+<div class="track-progress">
+
+<span id="currentTime">0:00</span>
+
+<input
+type="range"
+id="progress"
+min="0"
+max="100"
+value="0"
+aria-label="Song progress"
+>
+
+<span id="duration">0:00</span>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<p>Merry Christmas © 2026</p>
+
+<p>❄️ Spread Love. Share Joy. Merry Christmas! ❄️</p>
+
+</footer>
+
+
+<script>
+
+/* NAVIGATION */
+
+function showPage(page, button) {
+
+    document.querySelectorAll("section").forEach(s => {
+        s.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    if(button) button.classList.add("active");
+
+}
+
+function showPageById(page) {
+
+    const buttons = document.querySelectorAll("nav button");
+
+    const pages = [
+        "home",
+        "clockPage",
+        "voicePage",
+        "messagePage"
+    ];
+
+    showPage(page, buttons[pages.indexOf(page)]);
+
+}
+
+
+/* LIVE CLOCK */
+
+function updateClock() {
+
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("en-US");
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("en-US", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+
+    updateCountdown(now);
+
+}
+
+function updateCountdown(now) {
+
+    let christmas = new Date(
+        now.getFullYear(), 11, 25, 0, 0, 0
+    );
+
+    if(now >= christmas) {
+
+        christmas = new Date(
+            now.getFullYear() + 1, 11, 25, 0, 0, 0
+        );
+
+    }
+
+    const difference = christmas - now;
+
+    const days = Math.floor(difference / 86400000);
+
+    const hours = Math.floor(
+        (difference % 86400000) / 3600000
+    );
+
+    const minutes = Math.floor(
+        (difference % 3600000) / 60000
+    );
+
+    const seconds = Math.floor(
+        (difference % 60000) / 1000
+    );
+
+    document.getElementById("countdown").innerHTML =
+        `${days} Days<br>
+         ${hours} Hours<br>
+         ${minutes} Minutes<br>
+         ${seconds} Seconds`;
+
+    const isChristmas =
+        now.getMonth() === 11 &&
+        now.getDate() === 25;
+
+    if(isChristmas) {
+
+        document.getElementById("christmasGreeting").innerHTML = `
+            <h2>🎄 MERRY CHRISTMAS! 🎄</h2>
+            <p>It's finally Christmas Day!</p>
+            <p>May your day be full of happiness and love. ❤️</p>
+        `;
+
+        startFireworks();
+
+    } else {
+
+        document.getElementById("christmasGreeting").innerHTML = `
+            <h2>🎅 Waiting for Christmas!</h2>
+            <p>Something magical is coming...</p>
+        `;
+
+    }
+
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+
+/* FALLING SNOW */
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    const emojis = ["❄️", "☃️", "⛄"];
+
+    snow.className = "snow";
+
+    snow.textContent =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    snow.style.animationDuration =
+        (5 + Math.random() * 8) + "s";
+
+    document.getElementById("snow-container")
+        .appendChild(snow);
+
+    setTimeout(() => snow.remove(), 13000);
+
+}
+
+setInterval(createSnow, 400);
+
+
+/* FIREWORKS */
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let fireworksRunning = false;
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createFirework() {
+
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * .55;
+
+    const colors = [
+        "#ffdf80",
+        "#ff4444",
+        "#00ffcc",
+        "#ffffff",
+        "#ff69b4"
+    ];
+
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    for(let i = 0; i < 60; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1;
+
+        particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 80,
+            color
+        });
+
+    }
+
+}
+
+function animateFireworks() {
+
+    if(!fireworksRunning) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if(Math.random() < .045) {
+        createFirework();
+    }
+
+    particles.forEach((p, index) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .035;
+        p.life--;
+
+        ctx.globalAlpha = Math.max(0, p.life / 80);
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if(p.life <= 0) {
+            particles.splice(index, 1);
+        }
+
+    });
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animateFireworks);
+
+}
+
+function startFireworks() {
+
+    if(fireworksRunning) return;
+
+    fireworksRunning = true;
+    canvas.style.display = "block";
+
+    animateFireworks();
+
+}
+
+
+/* VOICE RECORDING */
+
+let recorder;
+let audioChunks = [];
+
+async function startRecording() {
+
+    try {
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        audioChunks = [];
+
+        recorder = new MediaRecorder(stream);
+
+        recorder.ondataavailable = event => {
+            audioChunks.push(event.data);
+        };
+
+        recorder.onstop = () => {
+
+            const audioBlob = new Blob(audioChunks, {
+                type: recorder.mimeType
+            });
+
+            const audioURL = URL.createObjectURL(audioBlob);
+
+            document.getElementById("audioPlayback").src =
+                audioURL;
+
+            stream.getTracks().forEach(track => track.stop());
+
+            document.getElementById("recordStatus").textContent =
+                "Recording finished! Press play to listen. 🎄";
+
+        };
+
+        recorder.start();
+
+        document.getElementById("recordStatus").textContent =
+            "🔴 Recording... Speak now!";
+
+    } catch(error) {
+
+        alert("Please allow microphone access and use a supported browser.");
+
+    }
+
+}
+
+function stopRecording() {
+
+    if(recorder && recorder.state === "recording") {
+        recorder.stop();
+    }
+
+}
+
+
+/* TEXT TO SPEECH */
+
+function speakMessage() {
+
+    const text =
+        document.getElementById("speechText").value.trim();
+
+    if(!text) {
+        alert("Please write a message!");
+        return;
+    }
+
+    const speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "en-US";
+    speech.rate = 0.9;
+
+    speechSynthesis.speak(speech);
+
+}
+
+
+/* MESSAGE SYSTEM */
+
+let messages = JSON.parse(
+    localStorage.getItem("christmasMessages") || "[]"
+);
+
+function sendMessage() {
+
+    const sender =
+        document.getElementById("sender").value.trim();
+
+    const receiver =
+        document.getElementById("receiver").value.trim();
+
+    const text =
+        document.getElementById("messageText").value.trim();
+
+    if(!sender || !receiver || !text) {
+
+        alert("Please complete all fields!");
+
+        return;
+
+    }
+
+    messages.unshift({
+        sender,
+        receiver,
+        text,
+        date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem(
+        "christmasMessages",
+        JSON.stringify(messages)
+    );
+
+    displayMessages();
+
+    document.getElementById("sender").value = "";
+    document.getElementById("receiver").value = "";
+    document.getElementById("messageText").value = "";
+
+    alert("Christmas message sent! 🎁");
+
+}
+
+function displayMessages() {
+
+    const list = document.getElementById("messageList");
+
+    list.innerHTML = "";
+
+    messages.forEach(msg => {
+
+        const div = document.createElement("div");
+        div.className = "message";
+
+        const title = document.createElement("strong");
+        title.textContent = "🎄 From: " + msg.sender;
+
+        const recipient = document.createElement("p");
+        recipient.textContent = "To: " + msg.receiver;
+
+        const content = document.createElement("p");
+        content.textContent = msg.text;
+
+        const date = document.createElement("small");
+        date.textContent = msg.date;
+
+        div.append(title, recipient, content, date);
+
+        list.appendChild(div);
+
+    });
+
+}
+
+displayMessages();
+
+
+/* CHRISTMAS MUSIC PLAYER */
+
+const songs = [
+
+    {
+        title: "Christmas Song 1 🎄",
+        file: "song1.mp3"
+    },
+
+    {
+        title: "Christmas Song 2 ❄️",
+        file: "music/song2.mp3"
+    },
+
+    {
+        title: "Christmas Song 3 🎅",
+        file: "music/song3.mp3"
+    },
+
+    {
+        title: "Christmas Song 4 🎁",
+        file: "music/song4.mp3"
+    }
+
+];
+
+let currentSong = 0;
+
+const music = document.getElementById("music");
+const playBtn = document.getElementById("playBtn");
+const songTitle = document.getElementById("songTitle");
+const songNumber = document.getElementById("songNumber");
+const volume = document.getElementById("volume");
+const progress = document.getElementById("progress");
+
+function loadSong() {
+
+    music.src = songs[currentSong].file;
+
+    songTitle.textContent = songs[currentSong].title;
+
+    songNumber.textContent =
+        "Track " + (currentSong + 1) + " of " + songs.length;
+
+    progress.value = 0;
+
+    document.getElementById("currentTime").textContent = "0:00";
+
+    document.getElementById("duration").textContent = "0:00";
+
+}
+
+function toggleMusic() {
+
+    if(music.paused) {
+
+        music.play().then(() => {
+
+            playBtn.textContent = "⏸️";
+
+        }).catch(() => {
+
+            alert("Please check your MP3 files inside the music folder.");
+
+        });
+
+    } else {
+
+        music.pause();
+
+        playBtn.textContent = "▶️";
+
+    }
+
+}
+
+function nextSong() {
+
+    currentSong++;
+
+    if(currentSong >= songs.length) {
+        currentSong = 0;
+    }
+
+    loadSong();
+
+    music.play().then(() => {
+        playBtn.textContent = "⏸️";
+    }).catch(() => {
+        playBtn.textContent = "▶️";
+    });
+
+}
+
+function previousSong() {
+
+    currentSong--;
+
+    if(currentSong < 0) {
+        currentSong = songs.length - 1;
+    }
+
+    loadSong();
+
+    music.play().then(() => {
+        playBtn.textContent = "⏸️";
+    }).catch(() => {
+        playBtn.textContent = "▶️";
+    });
+
+}
+
+/* AUTO NEXT */
+
+music.addEventListener("ended", nextSong);
+
+/* VOLUME */
+
+volume.addEventListener("input", () => {
+
+    music.volume = Number(volume.value);
+
+});
+
+music.volume = 0.5;
+
+/* PROGRESS BAR */
+
+function formatTime(seconds) {
+
+    if(!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+
+    const secs = Math.floor(seconds % 60);
+
+    return minutes + ":" + String(secs).padStart(2, "0");
+
+}
+
+music.addEventListener("timeupdate", () => {
+
+    if(Number.isFinite(music.duration) && music.duration > 0) {
+
+        progress.value =
+            (music.currentTime / music.duration) * 100;
+
+    }
+
+    document.getElementById("currentTime").textContent =
+        formatTime(music.currentTime);
+
+    document.getElementById("duration").textContent =
+        formatTime(music.duration);
+
+});
+
+progress.addEventListener("input", () => {
+
+    if(Number.isFinite(music.duration) && music.duration > 0) {
+
+        music.currentTime =
+            (Number(progress.value) / 100) * music.duration;
+
+    }
+
+});
+
+/* PLAYLIST */
+
+loadSong();
+
+</script>
+
+</body>
+</html>
